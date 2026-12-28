@@ -1,0 +1,11 @@
+{
+  "name": "mlops-capstone",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "hostRequirements": { "cpus": 4, "memory": "16gb", "storage": "32gb" },
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": { "moby": false },
+    "ghcr.io/devcontainers/features/sshd:1": {}
+  },
+  "containerEnv": { "DO_NOT_TRACK": "true", "MLFLOW_DISABLE_TELEMETRY": "true" },
+  "postCreateCommand": "bash .devcontainer/install-tools.sh"
+}
