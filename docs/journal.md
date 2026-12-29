@@ -42,3 +42,10 @@ Mode d'emploi (à garder en tête du fichier) :
 - **Fait :** German Credit versionné par une stage DVC `download` (remote `s3://dvc-store/scoring`) ; pipeline `download → prepare → train → evaluate` ; 22 runs de grid search dans MLflow ; `scoring-model` v3 (régression logistique, ROC AUC 0,809, coût métier 108, seuil 0,318) en `@champion`, `dummy` refusé par le seuil 0,70 ; feature store Feast ; repro vérifiée (`dvc repro --force` : métriques identiques) ; `make check-m1` 18/18.
 - **Bloqué / appris :** grid search interrompu une fois (incident passager, VM juste en RAM) ; le seuil coût-optimal (1/6, ou 0,318 avec `class_weight=balanced`) porte la décision plus que les poids ; commits du Lab 1 réattribués au compte Raslenemaiza (adresse noreply).
 - **Prochaine étape :** obtenir une solution de repli matérielle (16 Go requis) avant le Lab 2 (Kubeflow) ; déclarer l'extension.
+
+## S3 — 2026-12-29 — Lab 2 : orchestration (Kubeflow, Airflow)
+
+- **Pilote / copilote :** @Raslenemaiza (seul), avec l'aide de Claude Code
+- **Fait :** passage sur GitHub Codespaces (4 cœurs, 16 Go) ; image `scoring-pipeline:1.0.0` ; pipeline KFP de 6 composants et DAG Airflow équivalent, mêmes métriques qu'au Lab 1 (ROC AUC 0,8094, coût 108) ; rapport comparatif `reports/rapport-m2.md`.
+- **Bloqué / appris :** vérification Azure for Students refusée ; après un redémarrage, les IP des nœuds kind changent et MLflow n'atteint plus S3 (réparé par `.devcontainer/resume.sh`) ; disque de 32 Go vite rempli.
+- **Prochaine étape :** Lab 3 (gates de validation) ; soutenance le 2027-01-07 ; déploiement final prévu sur Google Cloud Run.
