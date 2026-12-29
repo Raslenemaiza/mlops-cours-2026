@@ -1,0 +1,34 @@
+# Fichier : serving/scoring-isvc-tuned.yaml
+# Réglage retenu par la mission autonome (reports/mission-m5.md) : 2 pods fixes et une sonde
+# plus tolérante. Adapté à une machine de 4 vCPU ; à remesurer sur un autre cluster.
+apiVersion: serving.kserve.io/v1beta1
+kind: InferenceService
+metadata:
+  name: scoring-model
+  namespace: scoring
+  annotations:
+    serving.kserve.io/deploymentMode: Knative
+    serving.kserve.io/enable-tag-routing: "true"     # adresses dédiées latest-… et prev-…
+    autoscaling.knative.dev/window: "60s"
+    autoscaling.knative.dev/scale-down-delay: "30s"
+spec:
+  predictor:
+    minReplicas: 2
+    maxReplicas: 2
+    scaleMetric: rps
+    scaleTarget: 200
+    canaryTrafficPercent: 100
+    containers:
+      - name: kserve-container
+        image: localhost:5001/scoring-api:2.0.0
+        imagePullPolicy: IfNotPresent
+        ports:
+          - containerPort: 8000
+            protocol: TCP
+        resources:
+          requests: {cpu: "200m", memory: "256Mi"}
+          limits: {cpu: "1", memory: "512Mi"}
+        readinessProbe:
+          httpGet: {path: /health, port: 8000}
+          periodSeconds: 10
+          timeoutSeconds: 10

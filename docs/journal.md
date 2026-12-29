@@ -63,3 +63,11 @@ Mode d'emploi (à garder en tête du fichier) :
 - **Fait :** modèle champion exporté en ONNX (mêmes décisions que scikit-learn sur les 200 lignes de test, 46 fois plus rapide) ; API FastAPI ; image `scoring-api:1.0.0` sans root dans le registre local ; scans Trivy et ModelScan ; mission autonome : image réduite de 25,5 %.
 - **Bloqué / appris :** l'image du lab faisait 536 Mo ici, au-dessus de la limite de 500 ; `pandas` et `uvloop` étaient embarqués sans être nécessaires. L'image naïve contient le fichier `.env` : ne jamais la publier.
 - **Prochaine étape :** Lab 5 (déploiement sur Kubernetes).
+
+## S6 — 2026-12-29 — Lab 5 : serving avec KServe
+
+- **Pilote / copilote :** @Raslenemaiza (seul), avec l'aide de Claude Code
+- **Fait :** API déployée sur KServe (Knative, Kourier) ; scale-to-zero et démarrage à froid de 2 s ; tests de charge à 100, 500 et 1 000 utilisateurs ; canary 90/10 de la version 2.0.0 puis promotion ; mission autonome : P95 réduit de 25 % et P99 de 55 % avec 2 pods.
+- **Bloqué / appris :** sur 4 vCPU, ajouter des pods améliore la médiane mais dégrade les requêtes les plus lentes. Les sondes de santé échouent quand la machine est saturée.
+- **À garder pour le projet en ligne :** au moins une instance active pour éviter le démarrage à froid.
+- **Prochaine étape :** Lab 6 (CI/CD), puis déploiement sur Google Cloud Run.
