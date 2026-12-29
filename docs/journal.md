@@ -56,3 +56,10 @@ Mode d'emploi (à garder en tête du fichier) :
 - **Fait :** trois gates dans `scoring-pipeline` (image 1.2.0) : contrat Great Expectations (67 règles), drift entraînement/test (KS ou chi2 et PSI), validation du modèle (Evidently et 8 tests comportementaux) ; données corrompues bloquées par `validate-data` ; drift simulé détecté sur `duration`, `credit_amount` et `age`.
 - **Bloqué / appris :** trois runs lancés ensemble ont téléchargé l'image en même temps : disque saturé, `etcd` trop lent, runs figés ; repris après un redémarrage de `workflow-controller`. Lancer un seul run après chaque nouvelle image.
 - **Prochaine étape :** Lab 4 (image de l'API de scoring).
+
+## S5 — 2026-12-29 — Lab 4 : image Docker de l'API de scoring
+
+- **Pilote / copilote :** @Raslenemaiza (seul), avec l'aide de Claude Code
+- **Fait :** modèle champion exporté en ONNX (mêmes décisions que scikit-learn sur les 200 lignes de test, 46 fois plus rapide) ; API FastAPI ; image `scoring-api:1.0.0` sans root dans le registre local ; scans Trivy et ModelScan ; mission autonome : image réduite de 25,5 %.
+- **Bloqué / appris :** l'image du lab faisait 536 Mo ici, au-dessus de la limite de 500 ; `pandas` et `uvloop` étaient embarqués sans être nécessaires. L'image naïve contient le fichier `.env` : ne jamais la publier.
+- **Prochaine étape :** Lab 5 (déploiement sur Kubernetes).
