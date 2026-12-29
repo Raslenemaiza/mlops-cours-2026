@@ -49,3 +49,10 @@ Mode d'emploi (à garder en tête du fichier) :
 - **Fait :** passage sur GitHub Codespaces (4 cœurs, 16 Go) ; image `scoring-pipeline:1.0.0` ; pipeline KFP de 6 composants et DAG Airflow équivalent, mêmes métriques qu'au Lab 1 (ROC AUC 0,8094, coût 108) ; rapport comparatif `reports/rapport-m2.md`.
 - **Bloqué / appris :** vérification Azure for Students refusée ; après un redémarrage, les IP des nœuds kind changent et MLflow n'atteint plus S3 (réparé par `.devcontainer/resume.sh`) ; disque de 32 Go vite rempli.
 - **Prochaine étape :** Lab 3 (gates de validation) ; soutenance le 2027-01-07 ; déploiement final prévu sur Google Cloud Run.
+
+## S4 — 2026-12-29 — Lab 3 : gates de validation
+
+- **Pilote / copilote :** @Raslenemaiza (seul), avec l'aide de Claude Code
+- **Fait :** trois gates dans `scoring-pipeline` (image 1.2.0) : contrat Great Expectations (67 règles), drift entraînement/test (KS ou chi2 et PSI), validation du modèle (Evidently et 8 tests comportementaux) ; données corrompues bloquées par `validate-data` ; drift simulé détecté sur `duration`, `credit_amount` et `age`.
+- **Bloqué / appris :** trois runs lancés ensemble ont téléchargé l'image en même temps : disque saturé, `etcd` trop lent, runs figés ; repris après un redémarrage de `workflow-controller`. Lancer un seul run après chaque nouvelle image.
+- **Prochaine étape :** Lab 4 (image de l'API de scoring).
